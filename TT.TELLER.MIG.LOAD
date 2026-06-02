@@ -1,0 +1,30 @@
+*-----------------------------------------------------------------------------
+* <Rating>196</Rating>
+*-----------------------------------------------------------------------------
+    SUBROUTINE TT.TELLER.MIG.LOAD
+
+    $INSERT GLOBUS.BP I_COMMON
+    $INSERT GLOBUS.BP I_EQUATE
+    $INSERT GLOBUS.BP I_ENQUIRY.COMMON
+    $INSERT GLOBUS.BP I_BATCH.FILES
+    $INSERT BP I_F.TT.TELLER.ID
+    $INSERT GLOBUS.BP I_F.STANDARD.SELECTION
+    $INSERT GLOBUS.BP I_GTS.COMMON
+
+    $INSERT DATA.MIG TT.TELLER.MIG.VARS
+
+    FN.CA = 'FBNK.TT.TELLER.ID'
+    F.CA = ''
+
+
+    CALL OPF(FN.CA, F.CA)
+
+    Y.FILE.DIR = 'rptdata'
+    Y.FILE.NAME = 'TT.TELLER.MIG.' : TODAY : '.' : SESSION.NO : '.csv'
+    OPENSEQ Y.FILE.DIR,Y.FILE.NAME TO F.FILE.DIR ELSE NULL
+    RETURN
+END
+
+
+
+

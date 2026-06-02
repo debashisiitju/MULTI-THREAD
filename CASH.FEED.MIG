@@ -1,0 +1,21 @@
+*-----------------------------------------------------------------------------
+* <Rating>200</Rating>
+*-----------------------------------------------------------------------------
+    SUBROUTINE CASH.FEED.MIG(Y.REC.ID)
+
+    $INSERT GLOBUS.BP I_COMMON
+    $INSERT GLOBUS.BP I_EQUATE
+    $INSERT GLOBUS.BP I_ENQUIRY.COMMON
+    $INSERT GLOBUS.BP I_BATCH.FILES
+    $INSERT BP I_F.JBL.CASH.FEED.MGT
+    $INSERT GLOBUS.BP I_F.STANDARD.SELECTION
+    $INSERT GLOBUS.BP I_GTS.COMMON
+
+    $INSERT DATA.MIG CASH.FEED.MIG.VARS
+
+    CALL F.READ(FN.CA, Y.REC.ID, R.CA, F.CA, ERR.CODE.CA)
+    Y.LOC.REF = EREPLACE(EREPLACE(R.CA<JCFM.LOCAL.REF>, @VM, '|'), @SM, '*')
+    R.CA<JCFM.LOCAL.REF> = ''
+    Y.RETURN = Y.REC.ID : '|' : EREPLACE(EREPLACE(EREPLACE(R.CA, @FM, "|"), @VM, "*"), @SM, "#") : "|" : Y.LOC.REF
+    WRITESEQ Y.RETURN APPEND TO F.FILE.DIR ELSE NULL
+END

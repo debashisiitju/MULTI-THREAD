@@ -1,0 +1,27 @@
+*-----------------------------------------------------------------------------
+* <Rating>196</Rating>
+*-----------------------------------------------------------------------------
+    SUBROUTINE CASH.FEED.MIG.LOAD
+
+    $INSERT GLOBUS.BP I_COMMON
+    $INSERT GLOBUS.BP I_EQUATE
+    $INSERT GLOBUS.BP I_ENQUIRY.COMMON
+    $INSERT GLOBUS.BP I_BATCH.FILES
+    $INSERT BP I_F.JBL.CASH.FEED.MGT
+    $INSERT GLOBUS.BP I_F.STANDARD.SELECTION
+    $INSERT GLOBUS.BP I_GTS.COMMON
+
+    $INSERT DATA.MIG CASH.FEED.MIG.VARS
+
+    FN.CA = 'F.JBL.CASH.FEED.MGT'
+    F.CA = ''
+
+
+    CALL OPF(FN.CA, F.CA)
+
+    Y.FILE.DIR = 'rptdata'
+    Y.FILE.NAME = 'CASH.FEED.MIG.' : TODAY : '.' : SESSION.NO : '.csv'
+    OPENSEQ Y.FILE.DIR,Y.FILE.NAME TO F.FILE.DIR ELSE NULL
+    RETURN
+END
+

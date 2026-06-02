@@ -1,0 +1,29 @@
+*-----------------------------------------------------------------------------
+* <Rating>196</Rating>
+*-----------------------------------------------------------------------------
+    SUBROUTINE MT.STMT.LOAD
+
+    $INSERT GLOBUS.BP I_COMMON
+    $INSERT GLOBUS.BP I_EQUATE
+    $INSERT GLOBUS.BP I_ENQUIRY.COMMON
+    $INSERT GLOBUS.BP I_BATCH.FILES
+    $INSERT GLOBUS.BP I_F.STANDARD.SELECTION
+    $INSERT GLOBUS.BP I_GTS.COMMON
+    $INSERT GLOBUS.BP I_F.STMT.ENTRY
+    $INSERT GLOBUS.BP I_F.FUNDS.TRANSFER
+    $INSERT GLOBUS.BP I_F.TELLER
+    $INSERT GLOBUS.BP I_F.ACCOUNT
+
+    $INSERT DATA.MIG MT.STMT.VARS
+
+    FN.STMT = 'F.STMT.ENTRY'
+    F.STMT = ''
+
+    CALL OPF(FN.STMT,F.STMT)
+
+    Y.FILE.DIR = 'rptdata'
+    Y.FILE.NAME = 'STMT.' : TODAY : '.' : SESSION.NO : '.csv'
+    OPENSEQ Y.FILE.DIR,Y.FILE.NAME TO F.FILE.DIR ELSE NULL
+    RETURN
+END
+

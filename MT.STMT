@@ -1,0 +1,25 @@
+*-----------------------------------------------------------------------------
+* <Rating>200</Rating>
+*-----------------------------------------------------------------------------
+    SUBROUTINE MT.STMT(Y.REC.ID)
+
+    $INSERT GLOBUS.BP I_COMMON
+    $INSERT GLOBUS.BP I_EQUATE
+    $INSERT GLOBUS.BP I_ENQUIRY.COMMON
+    $INSERT GLOBUS.BP I_BATCH.FILES
+    $INSERT GLOBUS.BP I_F.STANDARD.SELECTION
+    $INSERT GLOBUS.BP I_GTS.COMMON
+    $INSERT GLOBUS.BP I_F.STMT.ENTRY
+    $INSERT GLOBUS.BP I_F.FUNDS.TRANSFER
+    $INSERT GLOBUS.BP I_F.TELLER
+    $INSERT GLOBUS.BP I_F.ACCOUNT
+
+    $INSERT DATA.MIG MT.STMT.VARS
+
+    CALL F.READ(FN.STMT, Y.REC.ID, R.CA, F.STMT, ERR.CODE.CA)
+    Y.LOC.REF = EREPLACE(EREPLACE(R.CA<AC.STE.LOCAL.REF>, @VM, '|'), @SM, '*')
+    R.CA<AC.STE.LOCAL.REF> = ''
+    Y.RETURN = Y.REC.ID : '|' : EREPLACE(EREPLACE(EREPLACE(R.CA, @FM, "|"), @VM, "*"), @SM, "#") : "|" : Y.LOC.REF
+    WRITESEQ Y.RETURN APPEND TO F.FILE.DIR ELSE NULL
+END
+
